@@ -1,0 +1,72 @@
+<!-- pages/add/add.wxml -->
+<view class="container">
+  <!-- 类型切换 Tab -->
+  <view class="type-tabs">
+    <view class="tab-item {{currentType === 'expense' ? 'active expense' : ''}}" bindtap="switchType" data-type="expense">
+      支出
+    </view>
+    <view class="tab-item {{currentType === 'income' ? 'active income' : ''}}" bindtap="switchType" data-type="income">
+      收入
+    </view>
+  </view>
+
+  <!-- 金额输入 -->
+  <view class="amount-section">
+    <view class="amount-label">{{currentType === 'income' ? '收入金额' : '支出金额'}}</view>
+    <view class="amount-input-wrap">
+      <text class="currency">¥</text>
+      <input
+        class="amount-input"
+        type="digit"
+        placeholder="0.00"
+        value="{{amount}}"
+        bindinput="onAmountInput"
+      />
+    </view>
+  </view>
+
+  <!-- 分类选择 -->
+  <view class="category-section">
+    <view class="section-title">选择分类</view>
+    <view class="category-grid">
+      <block wx:for="{{categories[currentType]}}" wx:key="*this">
+        <view
+          class="category-item {{selectedCategory === item ? 'active' : ''}}"
+          bindtap="selectCategory"
+          data-category="{{item}}"
+        >
+          <text class="category-icon">{{categoryIcons[item]}}</text>
+          <text class="category-name">{{item}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 备注输入 -->
+  <view class="remark-section">
+    <view class="section-title">备注（可选）</view>
+    <input
+      class="remark-input"
+      type="text"
+      placeholder="添加备注..."
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+    />
+  </view>
+
+  <!-- 日期选择 -->
+  <view class="date-section">
+    <view class="section-title">日期</view>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="date-picker">
+        <text>{{date}}</text>
+        <text class="arrow">></text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-btn" bindtap="onSave">
+    保存
+  </view>
+</view>

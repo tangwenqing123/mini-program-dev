@@ -1,0 +1,55 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 统计卡片区域 -->
+  <view class="stats-container">
+    <view class="stat-card income">
+      <view class="stat-label">收入</view>
+      <view class="stat-value">+{{totalIncome}}</view>
+    </view>
+    <view class="stat-card expense">
+      <view class="stat-label">支出</view>
+      <view class="stat-value">-{{totalExpense}}</view>
+    </view>
+    <view class="stat-card balance">
+      <view class="stat-label">结余</view>
+      <view class="stat-value">{{balance}}</view>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="records-container">
+    <!-- 空状态提示 -->
+    <view wx:if="{{isEmpty}}" class="empty-state">
+      <text class="empty-text">暂无记录</text>
+      <text class="empty-hint">点击下方 + 添加您的第一笔账目</text>
+    </view>
+
+    <!-- 记录分组列表 -->
+    <block wx:for="{{groupedRecords}}" wx:key="title">
+      <view class="record-group">
+        <view class="group-title">{{item.title}}</view>
+        <view class="group-items">
+          <block wx:for="{{item.list}}" wx:key="id">
+            <view class="record-item" bindlongpress="handleDelete" data-id="{{item.id}}">
+              <view class="record-left">
+                <text class="category-icon">{{item.category === '餐饮' ? '🍜' : item.category === '交通' ? '🚗' : item.category === '购物' ? '🛍️' : item.category === '娱乐' ? '🎮' : item.category === '医疗' ? '🏥' : item.category === '工资' ? '💰' : item.category === '奖金' ? '🎁' : item.category === '理财' ? '📈' : '📝'}}</text>
+                <view class="record-info">
+                  <text class="category-name">{{item.category}}</text>
+                  <text class="remark">{{item.remark || ''}}</text>
+                </view>
+              </view>
+              <view class="record-amount {{item.type === 'income' ? 'income' : 'expense'}}">
+                {{item.type === 'income' ? '+' : '-'}}{{item.amount}}
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 底部添加按钮 -->
+  <view class="add-btn" bindtap="goToAdd">
+    <text class="add-icon">+</text>
+  </view>
+</view>

@@ -1,0 +1,102 @@
+<view class="container">
+  <view wx:if="{{habit}}" class="stats-card">
+    <view class="stats-header">
+      <view class="habit-name">{{habit.name}}</view>
+      <view class="delete-btn" bindtap="showDeleteConfirm">删除</view>
+    </view>
+    
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-value">{{stats.totalDays}}</view>
+        <view class="stat-label">总打卡天数</view>
+      </view>
+      <view class="stat-item highlight">
+        <view class="stat-value">{{stats.consecutiveDays}}</view>
+        <view class="stat-label">连续打卡</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{stats.maxConsecutiveDays}}</view>
+        <view class="stat-label">最长连续</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{progress}}%</view>
+        <view class="stat-label">完成率</view>
+      </view>
+    </view>
+    
+    <view class="progress-section">
+      <view class="progress-bar-large">
+        <view class="progress-fill-large" style="width: {{progress}}%"></view>
+      </view>
+      <view class="progress-info">
+        <text>已完成 {{stats.totalDays}} / {{habit.targetDays}} 天</text>
+        <text wx:if="{{progress >= 100}}" class="completed-text">🎉 已完成目标！</text>
+      </view>
+    </view>
+    
+    <button 
+      class="checkin-btn {{checkedToday ? 'checked' : ''}}"
+      bindtap="handleCheckin"
+    >
+      {{checkedToday ? '今日已打卡' : '立即打卡'}}
+    </button>
+  </view>
+
+  <view class="calendar-card">
+    <view class="calendar-header">
+      <view class="nav-btn" bindtap="prevMonth">‹</view>
+      <view class="month-title">{{currentYear}}年{{currentMonth + 1}}月</view>
+      <view class="nav-btn" bindtap="nextMonth">›</view>
+    </view>
+    
+    <view class="calendar-weekdays">
+      <text wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+    </view>
+    
+    <view class="calendar-grid">
+      <view 
+        wx:for="{{calendarDays}}" 
+        wx:key="index" 
+        class="calendar-day {{item.currentMonth ? '' : 'other-month'}} {{isCheckedDate(item.date) ? 'checked' : ''}} {{isToday(item.date) ? 'today' : ''}}"
+        bindtap="onDateClick"
+        data-date="{{item.date}}"
+      >
+        {{item.day}}
+        <view wx:if="!item.currentMonth" class="other-month-marker"></view>
+        <view wx:if="isCheckedDate(item.date)" class="check-marker">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="records-card">
+    <view class="card-header">
+      <text class="card-title">打卡记录</text>
+      <text class="record-count">共 {{checkins.length}} 条</text>
+    </view>
+    
+    <view wx:if="{{checkins.length === 0}}" class="empty-records">
+      <text>暂无打卡记录</text>
+    </view>
+    
+    <view wx:else class="records-list">
+      <view 
+        wx:for="{{checkins}}" 
+        wx:key="id" 
+        class="record-item"
+        bindtap="showRecordDetail"
+        data-note="{{item.note}}"
+        data-date="{{item.date}}"
+      >
+        <view class="record-date">
+          <text class="date-day">{{formatDay(item.date)}}</text>
+          <text class="date-month">{{formatMonth(item.date)}}</text>
+        </view>
+        <view class="record-content">
+          <text class="record-note" wx:if="{{item.note}}">{{item.note}}</text>
+          <text class="record-empty" wx:else>无备注</text>
+        </view>
+        <view class="record-check">✓</view>
+      </view>
+    </view>
+  </view>
+</view>

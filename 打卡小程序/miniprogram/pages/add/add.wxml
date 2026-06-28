@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="type-tabs">
+    <view class="tab-item {{type === 'income' ? 'active' : ''}}" bindtap="switchType" data-type="income">
+      <text class="tab-text">收入</text>
+    </view>
+    <view class="tab-item {{type === 'expense' ? 'active' : ''}}" bindtap="switchType" data-type="expense">
+      <text class="tab-text">支出</text>
+    </view>
+  </view>
+
+  <view class="amount-section">
+    <text class="amount-symbol">¥</text>
+    <input class="amount-input" type="digit" placeholder="0.00" value="{{amount}}" bindinput="onAmountInput" maxlength="10" />
+  </view>
+
+  <view class="category-section">
+    <text class="section-title">选择分类</text>
+    <view class="category-grid">
+      <view wx:if="{{type === 'income'}}" wx:for="{{categories.income}}" wx:key="*this" class="category-item {{selectedCategory === item ? 'active' : ''}}" bindtap="selectCategory" data-category="{{item}}">
+        <text class="category-icon">{{getCategoryIcon(item)}}</text>
+        <text class="category-name">{{item}}</text>
+      </view>
+      <view wx:else wx:for="{{categories.expense}}" wx:key="*this" class="category-item {{selectedCategory === item ? 'active' : ''}}" bindtap="selectCategory" data-category="{{item}}">
+        <text class="category-icon">{{getCategoryIcon(item)}}</text>
+        <text class="category-name">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="remark-section">
+    <text class="section-title">备注</text>
+    <input class="remark-input" placeholder="添加备注（可选）" value="{{remark}}" bindinput="onRemarkInput" />
+  </view>
+
+  <view class="date-section">
+    <text class="section-title">日期</text>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="date-picker">
+        <text class="date-value">{{date}}</text>
+        <text class="date-arrow">▾</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="save-btn" bindtap="onSave">
+    <text class="save-text">保存</text>
+  </view>
+</view>

@@ -1,0 +1,166 @@
+/* pages/index/index.wxss */
+
+/* 统计卡片区域 */
+.stats-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx 20rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.stat-card {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+}
+
+.stat-card:not(:last-child) {
+  border-right: 1rpx solid #eee;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.stat-value {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.stat-card.income .stat-value {
+  color: #52c41a;
+}
+
+.stat-card.expense .stat-value {
+  color: #ff4d4f;
+}
+
+.stat-card.balance .stat-value {
+  color: #1890ff;
+}
+
+/* 记录列表容器 */
+.records-container {
+  padding-bottom: 120rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+/* 记录分组 */
+.record-group {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.group-title {
+  padding: 20rpx 30rpx;
+  font-size: 26rpx;
+  color: #666;
+  background-color: #f9f9f9;
+  border-bottom: 1rpx solid #eee;
+}
+
+.group-items {
+  padding: 0 20rpx;
+}
+
+/* 记录项 */
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 10rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.category-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.record-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.category-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.remark {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-amount {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.record-amount.income {
+  color: #52c41a;
+}
+
+.record-amount.expense {
+  color: #ff4d4f;
+}
+
+/* 底部添加按钮 */
+.add-btn {
+  position: fixed;
+  bottom: 60rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120rpx;
+  height: 120rpx;
+  background-color: #1890ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 20rpx rgba(24, 144, 255, 0.4);
+}
+
+.add-icon {
+  font-size: 60rpx;
+  color: #fff;
+  font-weight: 300;
+}

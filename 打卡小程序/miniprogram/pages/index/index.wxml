@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="stats-section">
+    <view class="stats-card">
+      <view class="stats-icon">📈</view>
+      <view class="stats-content">
+        <text class="stats-label">本月收入</text>
+        <text class="stats-value income">+¥{{monthlyIncome}}</text>
+      </view>
+    </view>
+    <view class="stats-card">
+      <view class="stats-icon">💸</view>
+      <view class="stats-content">
+        <text class="stats-label">本月支出</text>
+        <text class="stats-value expense">-¥{{monthlyExpense}}</text>
+      </view>
+    </view>
+    <view class="stats-card">
+      <view class="stats-icon">💰</view>
+      <view class="stats-content">
+        <text class="stats-label">本月结余</text>
+        <text class="stats-value balance">{{monthlyBalance >= 0 ? '+' : ''}}¥{{monthlyBalance}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="records-section">
+    <view wx:if="{{groupedRecords.length === 0}}" class="empty-state">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无记录</text>
+      <text class="empty-hint">点击下方按钮添加记账</text>
+    </view>
+    <view wx:else>
+      <view wx:for="{{groupedRecords}}" wx:key="key" class="date-group">
+        <view class="date-title">{{item.key}}</view>
+        <view wx:for="{{item.records}}" wx:key="id" class="record-item" bindlongpress="handleLongPress" data-id="{{item.id}}">
+          <view class="record-icon">{{getCategoryIcon(item.category)}}</view>
+          <view class="record-info">
+            <text class="record-category">{{item.category}}</text>
+            <text class="record-remark">{{item.remark || '无备注'}}</text>
+          </view>
+          <text class="record-amount {{item.type === 'income' ? 'income' : 'expense'}}">
+            {{item.type === 'income' ? '+' : '-'}}¥{{item.amount}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-btn" bindtap="goToAdd">
+    <text class="add-icon">+</text>
+  </view>
+</view>
